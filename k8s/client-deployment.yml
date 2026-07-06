@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client-deployment
+  namespace: notes-app-dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels: 
+      app: client
+  template: 
+    metadata:
+      labels:
+        app: client
+    spec:
+      containers:
+        - name: client
+          image: client:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5173
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5173
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 5173
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          env:
+            - name: VITE_API_BASE_URL
+              value: "http://server-service:8000/api"
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: client-service
+  namespace: notes-app-dev
+spec:
+  selector: 
+    app: client
+  ports:
+    - port: 5173
+      targetPort: 5173    
