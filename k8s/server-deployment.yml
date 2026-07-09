@@ -47,7 +47,7 @@ spec:
             - name: MONGODB_DB
               value: "3tier"
             - name: CORS_ORIGINS
-              value: "http://client-service:5173"
+              value: "http://localhost"
 
 ---
 
