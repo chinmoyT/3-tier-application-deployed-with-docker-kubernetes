@@ -40,7 +40,7 @@ spec:
             periodSeconds: 20
           env:
             - name: VITE_API_BASE_URL
-              value: "http://server-service:8000/api"
+              value: "/api"
 
 ---
 

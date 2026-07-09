@@ -9,6 +9,7 @@ services:
 
   server:
     build: ./server
+    image: server:latest
     restart: unless-stopped
     ports:
       - "8000:8000"
@@ -20,6 +21,7 @@ services:
 
   client:
     build: ./client
+    image: client:latest
     restart: unless-stopped
     ports:
       - "5173:5173"
