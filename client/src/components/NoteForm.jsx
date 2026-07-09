@@ -1,22 +1,19 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const emptyNote = { title: "", content: "", tags: "", category: "" };
 
-export default function NoteForm({ initialNote, onSubmit, onCancel }) {
-  const [form, setForm] = useState(emptyNote);
+function toFormState(note) {
+  if (!note) return emptyNote;
+  return {
+    title: note.title,
+    content: note.content,
+    tags: note.tags.join(", "),
+    category: note.category || "",
+  };
+}
 
-  useEffect(() => {
-    if (initialNote) {
-      setForm({
-        title: initialNote.title,
-        content: initialNote.content,
-        tags: initialNote.tags.join(", "),
-        category: initialNote.category || "",
-      });
-    } else {
-      setForm(emptyNote);
-    }
-  }, [initialNote]);
+export default function NoteForm({ initialNote, onSubmit, onCancel }) {
+  const [form, setForm] = useState(() => toFormState(initialNote));
 
   function handleSubmit(e) {
     e.preventDefault();

@@ -37,6 +37,8 @@ export default function NotesPage() {
   }
 
   useEffect(() => {
+    // Data fetching in response to changed filters, not derived state from props.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTag, activeCategory, search]);
@@ -70,6 +72,7 @@ export default function NotesPage() {
       {error && <p className="error">{error}</p>}
 
       <NoteForm
+        key={editingNote?.id ?? "new"}
         initialNote={editingNote}
         onSubmit={handleCreateOrUpdate}
         onCancel={() => setEditingNote(null)}
